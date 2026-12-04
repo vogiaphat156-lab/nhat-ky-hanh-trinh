@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -384,6 +383,25 @@ h1 {
  font-style:italic;
 }
 
+.diary-photo {
+ display:block;
+ width:100%;
+ height:210px;
+ object-fit:cover;
+ object-position:center;
+ border:1px solid #c9ae84;
+ outline:1px solid #e2d2b7;
+ outline-offset:-5px;
+ background:#eee3d0;
+ margin:10px 0 8px;
+}
+
+@media(max-width:600px) {
+ .diary-photo {
+  height:190px;
+ }
+}
+
 .photo-caption {
  text-align:center;
  color:#715a3d;
@@ -726,19 +744,6 @@ footer {
  .memory-gallery {
   max-height:125px;
  }
-
- .feeling-list {
-  max-height:140px;
- }
-}
-
-@media(prefers-reduced-motion:reduce) {
- * {
-  scroll-behavior:auto!important;
-  transition:none!important;
- }
-}
-</style>
 </head>
 
 <body>
@@ -778,7 +783,7 @@ footer {
  <div class="section-label">TỪ NHỮNG ĐIỀU QUEN THUỘC</div>
  <h2>Hiểu hơn về hạt gạo quê hương</h2>
  <p class="dropcap">Chúng mình bắt đầu tìm hiểu về Gạo Thơm Đăk La, từ nguồn gốc, đặc điểm đến quá trình canh tác và những giá trị mà hạt gạo mang lại.</p>
- <div class="photo-placeholder">🌾<br>Đặt ảnh tìm hiểu về Gạo Thơm Đăk La tại đây</div>
+ <img class="diary-photo" src="images/trang-02.jpg" alt="Tìm hiểu về Gạo Thơm Đăk La" loading="lazy">
  <div class="photo-caption">Một góc nhìn về hạt gạo quê hương</div>
  <p>Mỗi thông tin mới giúp chúng mình hiểu thêm về sản phẩm nông nghiệp địa phương và thêm trân trọng những giá trị gần gũi quanh mình.</p>
  <div class="stamp">TÌM HIỂU • KHÁM PHÁ</div>
@@ -791,7 +796,7 @@ footer {
  <div class="section-label">ĐẾN GẦN HƠN VỚI CÁNH ĐỒNG</div>
  <h2>Một ngày trên cánh đồng lúa</h2>
  <p class="dropcap">Không chỉ tìm hiểu qua sách vở, chúng mình còn có cơ hội đến tận cánh đồng để quan sát và trải nghiệm thực tế.</p>
- <div class="photo-placeholder">🌱<br>Đặt ảnh trải nghiệm tại cánh đồng ở đây</div>
+ <img class="diary-photo" src="images/trang-03.jpg" alt="Hoạt động trải nghiệm trên cánh đồng lúa" loading="lazy">
  <div class="photo-caption">Những khoảnh khắc trải nghiệm thực tế</div>
  <p>Được tận mắt nhìn thấy những thửa ruộng và lắng nghe câu chuyện của người làm nông giúp chúng mình hiểu hơn về công sức phía sau mỗi hạt gạo.</p>
  <div class="quote">“Muốn hiểu giá trị của hạt gạo, hãy một lần nhìn lại hành trình làm ra nó.”</div>
@@ -804,7 +809,7 @@ footer {
  <div class="section-label">TỪ CÁNH ĐỒNG ĐẾN NHÀ MÁY</div>
  <h2>Hành trình phía sau hạt gạo</h2>
  <p class="dropcap">Sau khi tìm hiểu tại cánh đồng, chúng mình tiếp tục khám phá quá trình chế biến và xay xát để hiểu rõ hơn con đường từ hạt lúa đến hạt gạo thành phẩm.</p>
- <div class="photo-placeholder">🏡<br>Đặt ảnh tham quan nhà máy tại đây</div>
+ <img class="diary-photo" src="images/trang-04.jpg" alt="Tìm hiểu quy trình chế biến và xay xát gạo" loading="lazy">
  <div class="photo-caption">Tìm hiểu quy trình chế biến gạo</div>
  <p>Mỗi công đoạn đều có vai trò riêng. Qua đó, chúng mình nhận ra rằng để có được một bữa cơm ngon là cả một quá trình cần sự chăm chút và lao động.</p>
  <div class="stamp">HỌC TỪ THỰC TẾ</div>
@@ -817,7 +822,7 @@ footer {
  <div class="section-label">GÌN GIỮ GIÁ TRỊ TRUYỀN THỐNG</div>
  <h2>Khi hạt lúa gắn với văn hóa</h2>
  <p class="dropcap">Qua việc tìm hiểu lễ mừng lúa mới của người Xơ Đăng, chúng mình hiểu thêm về lòng biết ơn đối với thiên nhiên, đất trời và những người làm ra hạt lúa.</p>
- <div class="photo-placeholder">🌾<br>Đặt ảnh tìm hiểu lễ mừng lúa mới tại đây</div>
+ <img class="diary-photo" src="images/trang-05.jpg" alt="Tìm hiểu nét văn hóa gắn với mùa lúa mới" loading="lazy">
  <div class="photo-caption">Nét đẹp văn hóa gắn với mùa lúa mới</div>
  <div class="quote">“Uống nước nhớ nguồn – Trân trọng những giá trị được trao truyền.”</div>
  <p>Đó cũng là lý do chúng mình muốn tìm hiểu và góp phần gìn giữ những nét đẹp văn hóa quê hương.</p>
@@ -830,7 +835,7 @@ footer {
  <div class="section-label">KHI HẠT GẠO KỂ CHUYỆN</div>
  <h2>Những ý tưởng từ hạt gạo</h2>
  <p class="dropcap">Những hạt gạo quen thuộc còn có thể trở thành chất liệu sáng tạo nên các tác phẩm nghệ thuật độc đáo.</p>
- <div class="photo-placeholder">🎨<br>Đặt ảnh tranh gạo và sản phẩm sáng tạo tại đây</div>
+ <img class="diary-photo" src="images/trang-06.jpg" alt="Hoạt động sáng tạo từ hạt gạo" loading="lazy">
  <div class="photo-caption">Tác phẩm nghệ thuật từ hạt gạo</div>
  <p>Qua những hoạt động sáng tạo, chúng mình mong muốn mỗi bạn học sinh có thể tìm thấy một cách riêng để thể hiện tình cảm và sự trân trọng đối với quê hương.</p>
  <div class="stamp">SÁNG TẠO • CHIA SẺ</div>
@@ -843,7 +848,7 @@ footer {
  <div class="section-label">NHỮNG ĐIỀU CÒN ĐỌNG LẠI</div>
  <h2>Điều chúng mình nhận được</h2>
  <p class="dropcap">Sau hành trình, điều chúng mình nhận được không chỉ là những kiến thức mới mà còn là những trải nghiệm và kỷ niệm đáng nhớ.</p>
- <div class="photo-placeholder">📷<br>Đặt ảnh kỷ niệm của nhóm tại đây</div>
+ <img class="diary-photo" src="images/trang-07.jpg" alt="Những khoảnh khắc đáng nhớ của nhóm" loading="lazy">
  <div class="photo-caption">Một hành trình – Nhiều kỷ niệm</div>
  <p>Chúng mình hiểu hơn về công sức của người nông dân, thêm quan tâm đến sản phẩm địa phương và nhận ra rằng những giá trị quê hương luôn đáng được gìn giữ.</p>
  <div class="quote">“Điều đẹp nhất sau mỗi hành trình là những điều ta hiểu và trân trọng hơn.”</div>
@@ -938,13 +943,24 @@ footer {
 </footer>
 
 </main>
+ .feeling-list {
+  max-height:140px;
+ }
+}
 
+@media(prefers-reduced-motion:reduce) {
+ * {
+  scroll-behavior:auto!important;
+  transition:none!important;
+ }
+}
+</style>
 <!-- SUPABASE -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
 const SUPABASE_URL = "https://dmxlbxhfgfliwpzjleat.supabase.co";
-const SUPABASE_KEY = "sb_publishable_2Paz7KJcObe8Epbwc_5zQw_dWzZtBVr";
+const SUPABASE_KEY = "sb_publishable_2Paz7KJcObe8Epbwc_5zQw_dWZtBVr";
 
 const db = window.supabase.createClient(
  SUPABASE_URL,

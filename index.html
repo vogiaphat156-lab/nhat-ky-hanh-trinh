@@ -1,11 +1,15 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#354b37">
 <title>Nhật Ký Hành Trình – Gạo Thơm Đăk La</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
@@ -19,6 +23,10 @@
 
 * {
  box-sizing:border-box;
+}
+
+html {
+ scroll-behavior:smooth;
 }
 
 body {
@@ -61,7 +69,10 @@ body {
  transform:rotate(145deg);
 }
 
-header,.book-area,.controls,footer {
+header,
+.book-area,
+.controls,
+footer {
  position:relative;
  z-index:1;
 }
@@ -100,13 +111,14 @@ h1 {
  letter-spacing:9px;
 }
 
-/* KÍCH THƯỚC CUỐN SÁCH */
+/* CUỐN SÁCH */
 
 .book-area {
  display:flex;
  justify-content:center;
  align-items:center;
  padding:10px 0;
+ width:100%;
 }
 
 .diary-book {
@@ -128,11 +140,18 @@ h1 {
  min-height:0;
  padding:25px 28px 20px;
  color:var(--brown);
+
  background:
  radial-gradient(ellipse at 0 0,rgba(191,155,105,.12),transparent 38%),
  radial-gradient(ellipse at 100% 100%,rgba(191,155,105,.12),transparent 35%),
- repeating-linear-gradient(0deg,transparent,transparent 29px,rgba(157,126,86,.045) 30px),
+ repeating-linear-gradient(
+  0deg,
+  transparent,
+  transparent 29px,
+  rgba(157,126,86,.045) 30px
+ ),
  var(--cream);
+
  border:1px solid #d9c7a8;
  scrollbar-width:thin;
  scrollbar-color:#c4a77b #f4ead9;
@@ -172,14 +191,23 @@ h1 {
  text-align:center;
  overflow:hidden;
  padding:45px 25px;
- background:radial-gradient(ellipse at 50% 45%,#667b58 0%,#354d38 58%,#1d3327 100%);
+
+ background:
+ radial-gradient(
+  ellipse at 50% 45%,
+  #667b58 0%,
+  #354d38 58%,
+  #1d3327 100%
+ );
+
  color:#fff4d9;
  border:12px double #d8b875;
  outline:1px solid #f0d9a5;
  outline-offset:-19px;
 }
 
-.cover:before,.cover:after {
+.cover:before,
+.cover:after {
  content:"❧  ✦  ❧";
  position:absolute;
  left:18px;
@@ -195,8 +223,13 @@ h1 {
  z-index:2;
 }
 
-.cover:before {top:20px}
-.cover:after {bottom:20px}
+.cover:before {
+ top:20px;
+}
+
+.cover:after {
+ bottom:20px;
+}
 
 .cover-image {
  padding:0!important;
@@ -227,7 +260,7 @@ h1 {
  padding:0;
 }
 
-/* NỘI DUNG BÌA DỰ PHÒNG */
+/* BÌA DỰ PHÒNG */
 
 .cover-kicker {
  font-size:11px;
@@ -256,7 +289,9 @@ h1 {
  font-family:'Cormorant Garamond',serif;
  font-size:27px;
  margin:12px auto;
- box-shadow:0 0 0 5px rgba(210,180,119,.16),inset 0 0 10px rgba(210,180,119,.15);
+ box-shadow:
+  0 0 0 5px rgba(210,180,119,.16),
+  inset 0 0 10px rgba(210,180,119,.15);
 }
 
 .cover-seal small {
@@ -396,10 +431,10 @@ h1 {
  margin:10px 0 8px;
 }
 
-@media(max-width:600px) {
- .diary-photo {
-  height:190px;
- }
+.diary-photo.image-error {
+ object-fit:contain;
+ padding:15px;
+ opacity:.6;
 }
 
 .photo-caption {
@@ -526,6 +561,7 @@ h1 {
  color:#fff8e8;
  border-radius:3px;
  font-size:11px;
+ cursor:pointer;
 }
 
 .community-form button:hover {
@@ -545,6 +581,12 @@ h1 {
  overflow-wrap:anywhere;
 }
 
+.community-message.error {
+ color:#a33b32;
+}
+
+/* THƯ VIỆN ẢNH */
+
 .community-divider {
  text-align:center;
  color:#76552f;
@@ -554,8 +596,6 @@ h1 {
  border-top:1px solid #d9c7a8;
  padding-top:9px;
 }
-
-/* THƯ VIỆN ẢNH */
 
 .memory-gallery {
  display:grid;
@@ -582,6 +622,7 @@ h1 {
  width:100%;
  height:65px;
  object-fit:cover;
+ background:#eee3d0;
 }
 
 .memory-card strong,
@@ -633,7 +674,7 @@ h1 {
  font-size:9px;
 }
 
-/* NÚT ĐIỀU KHIỂN */
+/* ĐIỀU KHIỂN */
 
 .controls {
  display:flex;
@@ -693,8 +734,14 @@ footer {
 /* ĐIỆN THOẠI */
 
 @media(max-width:600px) {
+
  .background {
   padding:25px 8px 35px;
+ }
+
+ .eyebrow {
+  font-size:9px;
+  letter-spacing:2px;
  }
 
  .diary-book {
@@ -713,6 +760,10 @@ footer {
  .diary-page p {
   font-size:11px;
   line-height:1.65;
+ }
+
+ .diary-photo {
+  height:190px;
  }
 
  .photo-placeholder {
@@ -744,13 +795,27 @@ footer {
  .memory-gallery {
   max-height:125px;
  }
+
+ .feeling-list {
+  max-height:140px;
+ }
+}
+
+@media(prefers-reduced-motion:reduce) {
+ * {
+  scroll-behavior:auto!important;
+  transition:none!important;
+ }
+}
+</style>
 </head>
 
 <body>
+
 <main class="background">
 
 <header>
- <div class="eyebrow">HÀNH TRÌNH KẾT NỐI GẠO THƠM ĐĂK LA</div>
+ <div class="eyebrow">HÀNH TRÌNH TRẢI NGHIỆM VÀ KHÁM PHÁ GẠO THƠM ĐĂK LA</div>
  <h1>Nhật Ký Hành Trình</h1>
  <div class="subtitle">Lật mở từng trang – lưu giữ từng kỷ niệm</div>
  <div class="header-decoration">❧ ✦ ❧</div>
@@ -767,174 +832,465 @@ footer {
 
 <!-- TRANG 01 -->
 <div class="diary-page">
- <div class="page-top"><span>CHƯƠNG 01</span><span>Khởi đầu</span></div>
+ <div class="page-top">
+  <span>CHƯƠNG 01</span>
+  <span>Khởi đầu</span>
+ </div>
+
  <div class="section-label">NHỮNG ĐIỀU BẮT ĐẦU</div>
+
  <h2>Mọi hành trình đều bắt đầu từ một câu chuyện...</h2>
- <p class="dropcap">Có những điều tưởng chừng rất quen thuộc nhưng chúng mình lại chưa thật sự hiểu hết về nó.</p>
- <p>Hạt gạo xuất hiện trong mỗi bữa cơm hằng ngày. Nhưng phía sau những hạt gạo trắng ngần ấy là cả một hành trình lao động, vun trồng và gìn giữ.</p>
- <div class="quote">“Đôi khi, những điều bình dị nhất lại chứa đựng những câu chuyện đáng nhớ nhất.”</div>
- <p>Và chúng mình đã bắt đầu hành trình tìm hiểu câu chuyện của hạt gạo Đăk La từ chính sự tò mò ấy.</p>
- <div class="page-bottom"><span>NHẬT KÝ ĐĂK LA</span><span>01</span></div>
+
+ <p class="dropcap">
+ Có những điều tưởng chừng rất quen thuộc nhưng chúng mình lại chưa thật sự hiểu hết về nó.
+ </p>
+
+ <p>
+ Hạt gạo xuất hiện trong mỗi bữa cơm hằng ngày. Nhưng phía sau những hạt gạo trắng ngần ấy là cả một hành trình lao động, vun trồng và gìn giữ.
+ </p>
+
+ <div class="quote">
+ “Đôi khi, những điều bình dị nhất lại chứa đựng những câu chuyện đáng nhớ nhất.”
+ </div>
+
+ <p>
+ Và chúng mình đã bắt đầu hành trình tìm hiểu câu chuyện của hạt gạo Đăk La từ chính sự tò mò ấy.
+ </p>
+
+ <div class="page-bottom">
+  <span>NHẬT KÝ ĐĂK LA</span>
+  <span>01</span>
+ </div>
 </div>
 
 <!-- TRANG 02 -->
 <div class="diary-page">
- <div class="page-top"><span>CHƯƠNG 02</span><span>Tìm hiểu</span></div>
+ <div class="page-top">
+  <span>CHƯƠNG 02</span>
+  <span>Tìm hiểu</span>
+ </div>
+
  <div class="section-label">TỪ NHỮNG ĐIỀU QUEN THUỘC</div>
+
  <h2>Hiểu hơn về hạt gạo quê hương</h2>
- <p class="dropcap">Chúng mình bắt đầu tìm hiểu về Gạo Thơm Đăk La, từ nguồn gốc, đặc điểm đến quá trình canh tác và những giá trị mà hạt gạo mang lại.</p>
- <img class="diary-photo" src="images/trang-02.jpg" alt="Tìm hiểu về Gạo Thơm Đăk La" loading="lazy">
- <div class="photo-caption">Một góc nhìn về hạt gạo quê hương</div>
- <p>Mỗi thông tin mới giúp chúng mình hiểu thêm về sản phẩm nông nghiệp địa phương và thêm trân trọng những giá trị gần gũi quanh mình.</p>
+
+ <p class="dropcap">
+ Chúng mình bắt đầu tìm hiểu về Gạo Thơm Đăk La, từ nguồn gốc, đặc điểm đến quá trình canh tác và những giá trị mà hạt gạo mang lại.
+ </p>
+
+ <img class="diary-photo"
+ src="images/trang-02.jpg"
+ alt="Tìm hiểu về Gạo Thơm Đăk La"
+ loading="lazy">
+
+ <div class="photo-caption">
+ Một góc nhìn về hạt gạo quê hương
+ </div>
+
+ <p>
+ Mỗi thông tin mới giúp chúng mình hiểu thêm về sản phẩm nông nghiệp địa phương và thêm trân trọng những giá trị gần gũi quanh mình.
+ </p>
+
  <div class="stamp">TÌM HIỂU • KHÁM PHÁ</div>
- <div class="page-bottom"><span>HÀNH TRÌNH KẾT NỐI</span><span>02</span></div>
+
+ <div class="page-bottom">
+  <span>HÀNH TRÌNH KẾT NỐI</span>
+  <span>02</span>
+ </div>
 </div>
 
 <!-- TRANG 03 -->
 <div class="diary-page">
- <div class="page-top"><span>CHƯƠNG 03</span><span>Trải nghiệm</span></div>
+ <div class="page-top">
+  <span>CHƯƠNG 03</span>
+  <span>Trải nghiệm</span>
+ </div>
+
  <div class="section-label">ĐẾN GẦN HƠN VỚI CÁNH ĐỒNG</div>
+
  <h2>Một ngày trên cánh đồng lúa</h2>
- <p class="dropcap">Không chỉ tìm hiểu qua sách vở, chúng mình còn có cơ hội đến tận cánh đồng để quan sát và trải nghiệm thực tế.</p>
- <img class="diary-photo" src="images/trang-03.jpg" alt="Hoạt động trải nghiệm trên cánh đồng lúa" loading="lazy">
- <div class="photo-caption">Những khoảnh khắc trải nghiệm thực tế</div>
- <p>Được tận mắt nhìn thấy những thửa ruộng và lắng nghe câu chuyện của người làm nông giúp chúng mình hiểu hơn về công sức phía sau mỗi hạt gạo.</p>
- <div class="quote">“Muốn hiểu giá trị của hạt gạo, hãy một lần nhìn lại hành trình làm ra nó.”</div>
- <div class="page-bottom"><span>NHỮNG KỶ NIỆM ĐẸP</span><span>03</span></div>
+
+ <p class="dropcap">
+ Không chỉ tìm hiểu qua sách vở, chúng mình còn có cơ hội đến tận cánh đồng để quan sát và trải nghiệm thực tế.
+ </p>
+
+ <img class="diary-photo"
+ src="images/trang-03.jpg"
+ alt="Hoạt động trải nghiệm trên cánh đồng lúa"
+ loading="lazy">
+
+ <div class="photo-caption">
+ Những khoảnh khắc trải nghiệm thực tế
+ </div>
+
+ <p>
+ Được tận mắt nhìn thấy những thửa ruộng và lắng nghe câu chuyện của người làm nông giúp chúng mình hiểu hơn về công sức phía sau mỗi hạt gạo.
+ </p>
+
+ <div class="quote">
+ “Muốn hiểu giá trị của hạt gạo, hãy một lần nhìn lại hành trình làm ra nó.”
+ </div>
+
+ <div class="page-bottom">
+  <span>NHỮNG KỶ NIỆM ĐẸP</span>
+  <span>03</span>
+ </div>
 </div>
 
 <!-- TRANG 04 -->
 <div class="diary-page">
- <div class="page-top"><span>CHƯƠNG 04</span><span>Khám phá</span></div>
+ <div class="page-top">
+  <span>CHƯƠNG 04</span>
+  <span>Khám phá</span>
+ </div>
+
  <div class="section-label">TỪ CÁNH ĐỒNG ĐẾN NHÀ MÁY</div>
+
  <h2>Hành trình phía sau hạt gạo</h2>
- <p class="dropcap">Sau khi tìm hiểu tại cánh đồng, chúng mình tiếp tục khám phá quá trình chế biến và xay xát để hiểu rõ hơn con đường từ hạt lúa đến hạt gạo thành phẩm.</p>
- <img class="diary-photo" src="images/trang-04.jpg" alt="Tìm hiểu quy trình chế biến và xay xát gạo" loading="lazy">
- <div class="photo-caption">Tìm hiểu quy trình chế biến gạo</div>
- <p>Mỗi công đoạn đều có vai trò riêng. Qua đó, chúng mình nhận ra rằng để có được một bữa cơm ngon là cả một quá trình cần sự chăm chút và lao động.</p>
+
+ <p class="dropcap">
+ Sau khi tìm hiểu tại cánh đồng, chúng mình tiếp tục khám phá quá trình chế biến và xay xát để hiểu rõ hơn con đường từ hạt lúa đến hạt gạo thành phẩm.
+ </p>
+
+ <img class="diary-photo"
+ src="images/trang-04.jpg"
+ alt="Tìm hiểu quy trình chế biến và xay xát gạo"
+ loading="lazy">
+
+ <div class="photo-caption">
+ Tìm hiểu quy trình chế biến gạo
+ </div>
+
+ <p>
+ Mỗi công đoạn đều có vai trò riêng. Qua đó, chúng mình nhận ra rằng để có được một bữa cơm ngon là cả một quá trình cần sự chăm chút và lao động.
+ </p>
+
  <div class="stamp">HỌC TỪ THỰC TẾ</div>
- <div class="page-bottom"><span>MỘT HÀNH TRÌNH Ý NGHĨA</span><span>04</span></div>
+
+ <div class="page-bottom">
+  <span>MỘT HÀNH TRÌNH Ý NGHĨA</span>
+  <span>04</span>
+ </div>
 </div>
 
 <!-- TRANG 05 -->
 <div class="diary-page">
- <div class="page-top"><span>CHƯƠNG 05</span><span>Văn hóa</span></div>
+ <div class="page-top">
+  <span>CHƯƠNG 05</span>
+  <span>Văn hóa</span>
+ </div>
+
  <div class="section-label">GÌN GIỮ GIÁ TRỊ TRUYỀN THỐNG</div>
+
  <h2>Khi hạt lúa gắn với văn hóa</h2>
- <p class="dropcap">Qua việc tìm hiểu lễ mừng lúa mới của người Xơ Đăng, chúng mình hiểu thêm về lòng biết ơn đối với thiên nhiên, đất trời và những người làm ra hạt lúa.</p>
- <img class="diary-photo" src="images/trang-05.jpg" alt="Tìm hiểu nét văn hóa gắn với mùa lúa mới" loading="lazy">
- <div class="photo-caption">Nét đẹp văn hóa gắn với mùa lúa mới</div>
- <div class="quote">“Uống nước nhớ nguồn – Trân trọng những giá trị được trao truyền.”</div>
- <p>Đó cũng là lý do chúng mình muốn tìm hiểu và góp phần gìn giữ những nét đẹp văn hóa quê hương.</p>
- <div class="page-bottom"><span>GÌN GIỮ VÀ TRÂN TRỌNG</span><span>05</span></div>
+
+ <p class="dropcap">
+ Qua việc tìm hiểu lễ mừng lúa mới của người Xơ Đăng, chúng mình hiểu thêm về lòng biết ơn đối với thiên nhiên, đất trời và những người làm ra hạt lúa.
+ </p>
+
+ <img class="diary-photo"
+ src="images/trang-05.jpg"
+ alt="Tìm hiểu nét văn hóa gắn với mùa lúa mới"
+ loading="lazy">
+
+ <div class="photo-caption">
+ Nét đẹp văn hóa gắn với mùa lúa mới
+ </div>
+
+ <div class="quote">
+ “Uống nước nhớ nguồn – Trân trọng những giá trị được trao truyền.”
+ </div>
+
+ <p>
+ Đó cũng là lý do chúng mình muốn tìm hiểu và góp phần gìn giữ những nét đẹp văn hóa quê hương.
+ </p>
+
+ <div class="page-bottom">
+  <span>GÌN GIỮ VÀ TRÂN TRỌNG</span>
+  <span>05</span>
+ </div>
 </div>
 
 <!-- TRANG 06 -->
 <div class="diary-page">
- <div class="page-top"><span>CHƯƠNG 06</span><span>Sáng tạo</span></div>
+ <div class="page-top">
+  <span>CHƯƠNG 06</span>
+  <span>Sáng tạo</span>
+ </div>
+
  <div class="section-label">KHI HẠT GẠO KỂ CHUYỆN</div>
+
  <h2>Những ý tưởng từ hạt gạo</h2>
- <p class="dropcap">Những hạt gạo quen thuộc còn có thể trở thành chất liệu sáng tạo nên các tác phẩm nghệ thuật độc đáo.</p>
- <img class="diary-photo" src="images/trang-06.jpg" alt="Hoạt động sáng tạo từ hạt gạo" loading="lazy">
- <div class="photo-caption">Tác phẩm nghệ thuật từ hạt gạo</div>
- <p>Qua những hoạt động sáng tạo, chúng mình mong muốn mỗi bạn học sinh có thể tìm thấy một cách riêng để thể hiện tình cảm và sự trân trọng đối với quê hương.</p>
+
+ <p class="dropcap">
+ Những hạt gạo quen thuộc còn có thể trở thành chất liệu sáng tạo nên các tác phẩm nghệ thuật độc đáo.
+ </p>
+
+ <img class="diary-photo"
+ src="images/trang-06.jpg"
+ alt="Hoạt động sáng tạo từ hạt gạo"
+ loading="lazy">
+
+ <div class="photo-caption">
+ Tác phẩm nghệ thuật từ hạt gạo
+ </div>
+
+ <p>
+ Qua những hoạt động sáng tạo, chúng mình mong muốn mỗi bạn học sinh có thể tìm thấy một cách riêng để thể hiện tình cảm và sự trân trọng đối với quê hương.
+ </p>
+
  <div class="stamp">SÁNG TẠO • CHIA SẺ</div>
- <div class="page-bottom"><span>GÓC SÁNG TẠO</span><span>06</span></div>
+
+ <div class="page-bottom">
+  <span>GÓC SÁNG TẠO</span>
+  <span>06</span>
+ </div>
 </div>
 
 <!-- TRANG 07 -->
 <div class="diary-page">
- <div class="page-top"><span>CHƯƠNG 07</span><span>Nhìn lại</span></div>
+ <div class="page-top">
+  <span>CHƯƠNG 07</span>
+  <span>Nhìn lại</span>
+ </div>
+
  <div class="section-label">NHỮNG ĐIỀU CÒN ĐỌNG LẠI</div>
+
  <h2>Điều chúng mình nhận được</h2>
- <p class="dropcap">Sau hành trình, điều chúng mình nhận được không chỉ là những kiến thức mới mà còn là những trải nghiệm và kỷ niệm đáng nhớ.</p>
- <img class="diary-photo" src="images/trang-07.jpg" alt="Những khoảnh khắc đáng nhớ của nhóm" loading="lazy">
- <div class="photo-caption">Một hành trình – Nhiều kỷ niệm</div>
- <p>Chúng mình hiểu hơn về công sức của người nông dân, thêm quan tâm đến sản phẩm địa phương và nhận ra rằng những giá trị quê hương luôn đáng được gìn giữ.</p>
- <div class="quote">“Điều đẹp nhất sau mỗi hành trình là những điều ta hiểu và trân trọng hơn.”</div>
- <div class="page-bottom"><span>NHỮNG ĐIỀU ĐỌNG LẠI</span><span>07</span></div>
+
+ <p class="dropcap">
+ Sau hành trình, điều chúng mình nhận được không chỉ là những kiến thức mới mà còn là những trải nghiệm và kỷ niệm đáng nhớ.
+ </p>
+
+ <img class="diary-photo"
+ src="images/trang-07.jpg"
+ alt="Những khoảnh khắc đáng nhớ của nhóm"
+ loading="lazy">
+
+ <div class="photo-caption">
+ Một hành trình – Nhiều kỷ niệm
+ </div>
+
+ <p>
+ Chúng mình hiểu hơn về công sức của người nông dân, thêm quan tâm đến sản phẩm địa phương và nhận ra rằng những giá trị quê hương luôn đáng được gìn giữ.
+ </p>
+
+ <div class="quote">
+ “Điều đẹp nhất sau mỗi hành trình là những điều ta hiểu và trân trọng hơn.”
+ </div>
+
+ <div class="page-bottom">
+  <span>NHỮNG ĐIỀU ĐỌNG LẠI</span>
+  <span>07</span>
+ </div>
 </div>
 
 <!-- TRANG 08 -->
 <div class="diary-page">
- <div class="page-top"><span>CHƯƠNG 08</span><span>Lan tỏa</span></div>
+ <div class="page-top">
+  <span>CHƯƠNG 08</span>
+  <span>Lan tỏa</span>
+ </div>
+
  <div class="section-label">CÂU CHUYỆN ĐƯỢC TIẾP NỐI</div>
+
  <h2>Hành trình vẫn còn tiếp tục</h2>
- <p class="dropcap">Chúng mình hy vọng những câu chuyện nhỏ này sẽ giúp nhiều bạn học sinh hiểu hơn, quan tâm hơn và cùng nhau gìn giữ những giá trị nông nghiệp, văn hóa của quê hương.</p>
- <div class="quote">“Một hạt gạo – Một câu chuyện – Một giá trị cần được gìn giữ.”</div>
- <p>Cảm ơn bạn đã dành thời gian lật mở từng trang nhật ký và đồng hành cùng chúng mình trong hành trình kết nối Gạo Thơm Đăk La.</p>
+
+ <p class="dropcap">
+ Chúng mình hy vọng những câu chuyện nhỏ này sẽ giúp nhiều bạn học sinh hiểu hơn, quan tâm hơn và cùng nhau gìn giữ những giá trị nông nghiệp, văn hóa của quê hương.
+ </p>
+
+ <div class="quote">
+ “Một hạt gạo – Một câu chuyện – Một giá trị cần được gìn giữ.”
+ </div>
+
+ <p>
+ Cảm ơn bạn đã dành thời gian lật mở từng trang nhật ký và đồng hành cùng chúng mình trong hành trình kết nối Gạo Thơm Đăk La.
+ </p>
+
  <div class="stamp">CẢM ƠN BẠN!</div>
- <div class="page-bottom"><span>HẸN GẶP LẠI</span><span>08</span></div>
+
+ <div class="page-bottom">
+  <span>HẸN GẶP LẠI</span>
+  <span>08</span>
+ </div>
 </div>
 
 <!-- TRANG 09 -->
 <div class="diary-page community-page">
- <div class="page-top"><span>CHƯƠNG 09</span><span>Kỷ niệm</span></div>
+
+ <div class="page-top">
+  <span>CHƯƠNG 09</span>
+  <span>Kỷ niệm</span>
+ </div>
+
  <div class="section-label">GÓC LƯU GIỮ KỶ NIỆM</div>
+
  <h2>Khoảnh khắc của chúng mình</h2>
- <p>Mỗi bức ảnh là một câu chuyện. Hãy cùng lưu giữ những khoảnh khắc đáng nhớ trong hành trình nhé!</p>
+
+ <p>
+ Mỗi bức ảnh là một câu chuyện. Hãy cùng lưu giữ những khoảnh khắc đáng nhớ trong hành trình nhé!
+ </p>
 
  <form id="memory-form" class="community-form">
-  <label for="memory-name">Tên hoặc biệt danh của bạn</label>
-  <input id="memory-name" type="text" maxlength="50" placeholder="Nhập tên của bạn..." required>
 
-  <label for="memory-image">Chọn một bức ảnh kỷ niệm</label>
-  <input id="memory-image" type="file" accept="image/jpeg,image/png,image/webp" required>
+  <label for="memory-name">
+   Tên hoặc biệt danh của bạn
+  </label>
 
-  <label for="memory-caption">Chú thích cho bức ảnh</label>
-  <textarea id="memory-caption" maxlength="300" placeholder="Khoảnh khắc này có gì đặc biệt?"></textarea>
+  <input
+   id="memory-name"
+   type="text"
+   maxlength="50"
+   placeholder="Nhập tên của bạn..."
+   required
+  >
 
-  <button type="submit" id="memory-submit">🌾 Gửi kỷ niệm</button>
-  <div id="memory-message" class="community-message" aria-live="polite"></div>
+  <label for="memory-image">
+   Chọn một bức ảnh kỷ niệm
+  </label>
+
+  <input
+   id="memory-image"
+   type="file"
+   accept="image/jpeg,image/png,image/webp"
+   required
+  >
+
+  <label for="memory-caption">
+   Chú thích cho bức ảnh
+  </label>
+
+  <textarea
+   id="memory-caption"
+   maxlength="300"
+   placeholder="Khoảnh khắc này có gì đặc biệt?"
+  ></textarea>
+
+  <button type="submit" id="memory-submit">
+   🌾 Gửi kỷ niệm
+  </button>
+
+  <div
+   id="memory-message"
+   class="community-message"
+   aria-live="polite"
+  ></div>
+
  </form>
 
- <div class="community-divider">✦ KỶ NIỆM ĐƯỢC CHIA SẺ ✦</div>
+ <div class="community-divider">
+  ✦ KỶ NIỆM ĐƯỢC CHIA SẺ ✦
+ </div>
+
  <div id="memory-gallery" class="memory-gallery">
   <p>Đang tải những kỷ niệm...</p>
  </div>
 
- <div class="page-bottom"><span>GÓC LƯU GIỮ KỶ NIỆM</span><span>09</span></div>
+ <div class="page-bottom">
+  <span>GÓC LƯU GIỮ KỶ NIỆM</span>
+  <span>09</span>
+ </div>
+
 </div>
 
 <!-- TRANG 10 -->
 <div class="diary-page community-page">
- <div class="page-top"><span>CHƯƠNG 10</span><span>Cảm xúc</span></div>
+
+ <div class="page-top">
+  <span>CHƯƠNG 10</span>
+  <span>Cảm xúc</span>
+ </div>
+
  <div class="section-label">GỬI LẠI MỘT CHÚT CẢM XÚC</div>
+
  <h2>Những dòng cảm xúc</h2>
- <p>Sau khi đồng hành cùng hành trình, bạn muốn chia sẻ điều gì? Hãy viết lại cảm nhận của mình tại đây.</p>
+
+ <p>
+ Sau khi đồng hành cùng hành trình, bạn muốn chia sẻ điều gì? Hãy viết lại cảm nhận của mình tại đây.
+ </p>
 
  <form id="feeling-form" class="community-form">
-  <label for="feeling-name">Tên hoặc biệt danh của bạn</label>
-  <input id="feeling-name" type="text" maxlength="50" placeholder="Nhập tên của bạn..." required>
 
-  <label for="feeling-content">Điều bạn muốn gửi gắm</label>
-  <textarea id="feeling-content" maxlength="2000" rows="4" placeholder="Hãy viết những cảm xúc chân thật của bạn..." required></textarea>
+  <label for="feeling-name">
+   Tên hoặc biệt danh của bạn
+  </label>
 
-  <button type="submit" id="feeling-submit">✒ Gửi dòng cảm xúc</button>
-  <div id="feeling-message" class="community-message" aria-live="polite"></div>
+  <input
+   id="feeling-name"
+   type="text"
+   maxlength="50"
+   placeholder="Nhập tên của bạn..."
+   required
+  >
+
+  <label for="feeling-content">
+   Điều bạn muốn gửi gắm
+  </label>
+
+  <textarea
+   id="feeling-content"
+   maxlength="2000"
+   rows="4"
+   placeholder="Hãy viết những cảm xúc chân thật của bạn..."
+   required
+  ></textarea>
+
+  <button type="submit" id="feeling-submit">
+   ✒ Gửi dòng cảm xúc
+  </button>
+
+  <div
+   id="feeling-message"
+   class="community-message"
+   aria-live="polite"
+  ></div>
+
  </form>
 
- <div class="community-divider">✦ LỜI NHẮN TỪ BẠN BÈ ✦</div>
+ <div class="community-divider">
+  ✦ LỜI NHẮN TỪ BẠN BÈ ✦
+ </div>
+
  <div id="feeling-list" class="feeling-list">
   <p>Đang tải những dòng cảm xúc...</p>
  </div>
 
- <div class="page-bottom"><span>NHỮNG DÒNG CẢM XÚC</span><span>10</span></div>
+ <div class="page-bottom">
+  <span>NHỮNG DÒNG CẢM XÚC</span>
+  <span>10</span>
+ </div>
+
 </div>
 
 <!-- BÌA CUỐI -->
 <div class="diary-page cover cover-image">
- <img src="images/bia-cuoi-tram-6.jpg"
- alt="Bìa cuối Trạm 6 – Nhật ký hành trình Gạo Thơm Đăk La">
+ <img
+  src="images/bia-cuoi-tram-6.jpg"
+  alt="Bìa cuối Trạm 6 – Nhật ký hành trình Gạo Thơm Đăk La"
+  loading="lazy"
+ >
 </div>
 
 </div>
 </section>
 
+<!-- NÚT ĐIỀU KHIỂN -->
+
 <div class="controls">
- <button id="diary-prev" type="button">← Trang trước</button>
- <span id="diary-status">Trang 1</span>
- <button id="diary-next" type="button">Trang sau →</button>
+
+ <button id="diary-prev" type="button" disabled>
+  ← Trang trước
+ </button>
+
+ <span id="diary-status">
+  Trang 1 / 13
+ </span>
+
+ <button id="diary-next" type="button">
+  Trang sau →
+ </button>
+
 </div>
 
 <footer>
@@ -943,36 +1299,52 @@ footer {
 </footer>
 
 </main>
- .feeling-list {
-  max-height:140px;
- }
-}
 
-@media(prefers-reduced-motion:reduce) {
- * {
-  scroll-behavior:auto!important;
-  transition:none!important;
- }
-}
-</style>
 <!-- SUPABASE -->
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-const SUPABASE_URL = "https://dmxlbxhfgfliwpzjleat.supabase.co";
-const SUPABASE_KEY = "sb_publishable_2Paz7KJcObe8Epbwc_5zQw_dWZtBVr";
+/* CẤU HÌNH SUPABASE */
 
-const db = window.supabase.createClient(
- SUPABASE_URL,
- SUPABASE_KEY
-);
+const SUPABASE_URL =
+ "https://dmxlbxhfgfliwpzjleat.supabase.co";
+
+const SUPABASE_KEY =
+ "sb_publishable_2Paz7KJcObe8Epbwc_5zQw_dWZtBVr";
 
 const BUCKET = "student-memories";
+
+let db = null;
+
+if(window.supabase) {
+ db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+ );
+}
+
+/* THÔNG BÁO */
+
+function showMessage(element,message,isError=false) {
+ if(!element) return;
+
+ element.textContent = message;
+ element.classList.toggle("error",isError);
+}
 
 /* TẢI KỶ NIỆM */
 
 async function loadMemories() {
- const gallery = document.getElementById("memory-gallery");
+
+ const gallery =
+  document.getElementById("memory-gallery");
+
+ if(!db) {
+  gallery.textContent =
+   "Không thể kết nối cơ sở dữ liệu.";
+  return;
+ }
 
  const {data,error} = await db
   .from("memories")
@@ -981,59 +1353,104 @@ async function loadMemories() {
   .limit(30);
 
  if(error) {
-  gallery.textContent = "Chưa thể tải kỷ niệm.";
-  console.error(error);
+  gallery.textContent =
+   "Chưa thể tải kỷ niệm. Vui lòng thử lại.";
+
+  console.error("Lỗi tải kỷ niệm:",error);
   return;
  }
 
  gallery.replaceChildren();
 
- if(!data.length) {
-  gallery.textContent = "Chưa có kỷ niệm nào. Hãy là người đầu tiên!";
+ if(!data || data.length===0) {
+  gallery.textContent =
+   "Chưa có kỷ niệm nào. Hãy là người đầu tiên!";
   return;
  }
 
  data.forEach(item => {
+
   const card = document.createElement("div");
   card.className = "memory-card";
 
   const img = document.createElement("img");
+
   img.src = item.image_url;
   img.alt = "Ảnh kỷ niệm được chia sẻ";
   img.loading = "lazy";
 
+  img.onerror = () => {
+   img.alt = "Không thể tải ảnh";
+   img.style.display = "none";
+  };
+
   const name = document.createElement("strong");
-  name.textContent = item.student_name;
+
+  name.textContent =
+   item.student_name || "Một người bạn";
 
   const caption = document.createElement("small");
-  caption.textContent = item.caption || "Một khoảnh khắc đáng nhớ";
+
+  caption.textContent =
+   item.caption || "Một khoảnh khắc đáng nhớ";
 
   card.append(img,name,caption);
+
   gallery.appendChild(card);
+
  });
 }
 
 /* GỬI KỶ NIỆM */
 
-document.getElementById("memory-form").addEventListener("submit",async event => {
+document
+ .getElementById("memory-form")
+ .addEventListener("submit",async event => {
+
  event.preventDefault();
 
- const button = document.getElementById("memory-submit");
- const message = document.getElementById("memory-message");
+ const form = event.currentTarget;
 
- const name = document.getElementById("memory-name").value.trim();
- const file = document.getElementById("memory-image").files[0];
- const caption = document.getElementById("memory-caption").value.trim();
+ const button =
+  document.getElementById("memory-submit");
+
+ const message =
+  document.getElementById("memory-message");
+
+ const name =
+  document.getElementById("memory-name")
+  .value.trim();
+
+ const file =
+  document.getElementById("memory-image")
+  .files[0];
+
+ const caption =
+  document.getElementById("memory-caption")
+  .value.trim();
+
+ if(!db) {
+  showMessage(message,"Không thể kết nối Supabase.",true);
+  return;
+ }
 
  if(!name || !file) return;
 
  if(!["image/jpeg","image/png","image/webp"].includes(file.type)) {
-  message.textContent = "Vui lòng chọn ảnh JPG, PNG hoặc WEBP.";
+  showMessage(
+   message,
+   "Vui lòng chọn ảnh JPG, PNG hoặc WEBP.",
+   true
+  );
   return;
  }
 
  if(file.size > 5*1024*1024) {
-  message.textContent = "Ảnh không được lớn hơn 5 MB.";
+  showMessage(
+   message,
+   "Ảnh không được lớn hơn 5 MB.",
+   true
+  );
   return;
  }
 
@@ -1041,54 +1458,96 @@ document.getElementById("memory-form").addEventListener("submit",async event => 
  button.textContent = "Đang gửi ảnh...";
 
  try {
+
   const extension =
    file.type === "image/png" ? "png" :
    file.type === "image/webp" ? "webp" : "jpg";
 
   const filePath =
-   Date.now() + "-" + Math.random().toString(36).slice(2) + "." + extension;
+   Date.now() + "-" +
+   Math.random().toString(36).slice(2) +
+   "." + extension;
 
-  const {error:uploadError} = await db.storage
-   .from(BUCKET)
-   .upload(filePath,file,{
-    contentType:file.type,
-    upsert:false
-   });
+  /* TẢI ẢNH LÊN STORAGE */
 
-  if(uploadError) throw uploadError;
+  const {error:uploadError} =
+   await db.storage
+    .from(BUCKET)
+    .upload(filePath,file,{
+     contentType:file.type,
+     upsert:false
+    });
 
-  const {data:publicData} = db.storage
-   .from(BUCKET)
-   .getPublicUrl(filePath);
+  if(uploadError) {
+   throw uploadError;
+  }
 
-  const {error:insertError} = await db
-   .from("memories")
-   .insert({
-    student_name:name,
-    image_url:publicData.publicUrl,
-    caption
-   });
+  /* LẤY ĐƯỜNG DẪN ẢNH */
 
-  if(insertError) throw insertError;
+  const {data:publicData} =
+   db.storage
+    .from(BUCKET)
+    .getPublicUrl(filePath);
 
-  message.textContent = "Đã gửi kỷ niệm thành công! 🌾";
-  event.target.reset();
+  if(!publicData || !publicData.publicUrl) {
+   throw new Error("Không lấy được đường dẫn ảnh.");
+  }
+
+  /* LƯU THÔNG TIN VÀO DATABASE */
+
+  const {error:insertError} =
+   await db
+    .from("memories")
+    .insert({
+     student_name:name,
+     image_url:publicData.publicUrl,
+     caption:caption
+    });
+
+  if(insertError) {
+   throw insertError;
+  }
+
+  showMessage(
+   message,
+   "Đã gửi kỷ niệm thành công! 🌾"
+  );
+
+  form.reset();
+
   await loadMemories();
 
  } catch(error) {
-  console.error(error);
-  message.textContent = "Chưa gửi được. Vui lòng thử lại.";
+
+  console.error("Lỗi gửi kỷ niệm:",error);
+
+  showMessage(
+   message,
+   "Chưa gửi được. Vui lòng thử lại.",
+   true
+  );
 
  } finally {
+
   button.disabled = false;
   button.textContent = "🌾 Gửi kỷ niệm";
+
  }
+
 });
 
 /* TẢI CẢM XÚC */
 
 async function loadFeelings() {
- const list = document.getElementById("feeling-list");
+
+ const list =
+  document.getElementById("feeling-list");
+
+ if(!db) {
+  list.textContent =
+   "Không thể kết nối cơ sở dữ liệu.";
+  return;
+ }
 
  const {data,error} = await db
   .from("feelings")
@@ -1097,46 +1556,82 @@ async function loadFeelings() {
   .limit(30);
 
  if(error) {
-  list.textContent = "Chưa thể tải cảm xúc.";
-  console.error(error);
+
+  list.textContent =
+   "Chưa thể tải cảm xúc. Vui lòng thử lại.";
+
+  console.error("Lỗi tải cảm xúc:",error);
   return;
  }
 
  list.replaceChildren();
 
- if(!data.length) {
-  list.textContent = "Hãy là người đầu tiên để lại cảm xúc nhé!";
+ if(!data || data.length===0) {
+
+  list.textContent =
+   "Hãy là người đầu tiên để lại cảm xúc nhé!";
+
   return;
  }
 
  data.forEach(item => {
+
   const card = document.createElement("div");
   card.className = "feeling-card";
 
   const name = document.createElement("strong");
-  name.textContent = item.student_name;
+
+  name.textContent =
+   item.student_name || "Một người bạn";
 
   const content = document.createElement("p");
-  content.textContent = item.content;
+
+  content.textContent =
+   item.content || "";
 
   const date = document.createElement("small");
-  date.textContent = new Date(item.created_at).toLocaleDateString("vi-VN");
+
+  date.textContent =
+   item.created_at
+    ? new Date(item.created_at).toLocaleDateString("vi-VN")
+    : "";
 
   card.append(name,content,date);
+
   list.appendChild(card);
+
  });
+
 }
 
 /* GỬI CẢM XÚC */
 
-document.getElementById("feeling-form").addEventListener("submit",async event => {
+document
+ .getElementById("feeling-form")
+ .addEventListener("submit",async event => {
+
  event.preventDefault();
 
- const button = document.getElementById("feeling-submit");
- const message = document.getElementById("feeling-message");
+ const form = event.currentTarget;
 
- const name = document.getElementById("feeling-name").value.trim();
- const content = document.getElementById("feeling-content").value.trim();
+ const button =
+  document.getElementById("feeling-submit");
+
+ const message =
+  document.getElementById("feeling-message");
+
+ const name =
+  document.getElementById("feeling-name")
+  .value.trim();
+
+ const content =
+  document.getElementById("feeling-content")
+  .value.trim();
+
+ if(!db) {
+  showMessage(message,"Không thể kết nối Supabase.",true);
+  return;
+ }
 
  if(!name || !content) return;
 
@@ -1144,90 +1639,235 @@ document.getElementById("feeling-form").addEventListener("submit",async event =>
  button.textContent = "Đang gửi...";
 
  try {
+
   const {error} = await db
    .from("feelings")
    .insert({
     student_name:name,
-    content
+    content:content
    });
 
-  if(error) throw error;
+  if(error) {
+   throw error;
+  }
 
-  message.textContent = "Cảm xúc của bạn đã được lưu! ✨";
-  event.target.reset();
+  showMessage(
+   message,
+   "Cảm xúc của bạn đã được lưu! ✨"
+  );
+
+  form.reset();
+
   await loadFeelings();
 
  } catch(error) {
-  console.error(error);
-  message.textContent = "Chưa gửi được. Vui lòng thử lại.";
+
+  console.error("Lỗi gửi cảm xúc:",error);
+
+  showMessage(
+   message,
+   "Chưa gửi được. Vui lòng thử lại.",
+   true
+  );
 
  } finally {
+
   button.disabled = false;
   button.textContent = "✒ Gửi dòng cảm xúc";
+
  }
+
 });
+
+/* XEM TRƯỚC ẢNH */
+
+const imageInput =
+ document.getElementById("memory-image");
+
+if(imageInput) {
+
+ const preview = document.createElement("img");
+
+ preview.alt = "Ảnh xem trước";
+
+ preview.style.display = "none";
+ preview.style.width = "100%";
+ preview.style.maxHeight = "110px";
+ preview.style.objectFit = "contain";
+ preview.style.marginTop = "6px";
+ preview.style.border = "1px solid #d5c09c";
+ preview.style.borderRadius = "4px";
+
+ imageInput.insertAdjacentElement("afterend",preview);
+
+ let currentPreviewURL = null;
+
+ imageInput.addEventListener("change",() => {
+
+  const file = imageInput.files[0];
+
+  if(currentPreviewURL) {
+   URL.revokeObjectURL(currentPreviewURL);
+   currentPreviewURL = null;
+  }
+
+  if(!file) {
+   preview.removeAttribute("src");
+   preview.style.display = "none";
+   return;
+  }
+
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)) {
+
+   alert("Vui lòng chọn ảnh JPG, PNG hoặc WEBP.");
+
+   imageInput.value = "";
+   preview.style.display = "none";
+
+   return;
+  }
+
+  if(file.size > 5*1024*1024) {
+
+   alert("Ảnh không được lớn hơn 5 MB.");
+
+   imageInput.value = "";
+   preview.style.display = "none";
+
+   return;
+  }
+
+  currentPreviewURL =
+   URL.createObjectURL(file);
+
+  preview.src = currentPreviewURL;
+  preview.style.display = "block";
+
+ });
+
+ const form = imageInput.closest("form");
+
+ if(form) {
+
+  form.addEventListener("reset",() => {
+
+   preview.style.display = "none";
+
+   if(currentPreviewURL) {
+    URL.revokeObjectURL(currentPreviewURL);
+    currentPreviewURL = null;
+   }
+
+  });
+
+ }
+
+}
 
 /* KHỞI ĐỘNG DỮ LIỆU */
 
 loadMemories();
 loadFeelings();
 
+/* TỰ ĐỘNG CẬP NHẬT */
+
 setInterval(() => {
+
  loadMemories();
  loadFeelings();
-},20000);
+
+},30000);
+
 </script>
 
 <!-- THƯ VIỆN LẬT TRANG -->
+
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
 
 <script>
-document.addEventListener("DOMContentLoaded", async () => {
+document.addEventListener("DOMContentLoaded",async () => {
 
- const book = document.querySelector(".diary-book");
- const pages = [...document.querySelectorAll(".diary-page")];
+ const book =
+  document.querySelector(".diary-book");
 
- const prevButton = document.getElementById("diary-prev");
- const nextButton = document.getElementById("diary-next");
- const status = document.getElementById("diary-status");
+ const pages =
+  [...document.querySelectorAll(".diary-page")];
+
+ const prevButton =
+  document.getElementById("diary-prev");
+
+ const nextButton =
+  document.getElementById("diary-next");
+
+ const status =
+  document.getElementById("diary-status");
 
  if(!book || !pages.length) return;
 
  let pageFlip = null;
 
- // KÍCH THƯỚC CHUẨN
  const PAGE_WIDTH = 500;
  const PAGE_HEIGHT = 650;
 
  document.documentElement.style.setProperty(
   "--page-height",
-  `${PAGE_HEIGHT}px`
+  PAGE_HEIGHT + "px"
  );
 
- book.style.width = `${PAGE_WIDTH}px`;
- book.style.height = `${PAGE_HEIGHT}px`;
+ book.style.width = PAGE_WIDTH + "px";
+ book.style.height = PAGE_HEIGHT + "px";
 
  pages.forEach(page => {
-  page.style.height = `${PAGE_HEIGHT}px`;
+
+  page.style.height = PAGE_HEIGHT + "px";
   page.style.minHeight = "0";
-  page.style.maxHeight = `${PAGE_HEIGHT}px`;
+  page.style.maxHeight = PAGE_HEIGHT + "px";
+
  });
 
- // CHỜ FONT
+ /* CHỜ FONT TẢI XONG */
+
  if(document.fonts && document.fonts.ready) {
   await document.fonts.ready;
  }
 
- // KHỞI TẠO SÁCH
+ /* CẬP NHẬT SỐ TRANG */
+
+ function updateStatus(index) {
+
+  if(!status) return;
+
+  status.textContent =
+   `Trang ${index + 1} / ${pages.length}`;
+
+  if(prevButton) {
+   prevButton.disabled = index <= 0;
+  }
+
+  if(nextButton) {
+   nextButton.disabled =
+    index >= pages.length - 1;
+  }
+
+ }
+
+ /* KHỞI TẠO SÁCH */
+
  function initializeBook() {
 
-  if(typeof St === "undefined" || !St.PageFlip) {
+  if(!window.St || !window.St.PageFlip) {
+
    console.error("Không tìm thấy thư viện PageFlip.");
-   status.textContent = "Không tải được hiệu ứng lật trang";
+
+   status.textContent =
+    "Không tải được hiệu ứng lật trang";
+
    return;
+
   }
 
   pageFlip = new St.PageFlip(book,{
+
    width:PAGE_WIDTH,
    height:PAGE_HEIGHT,
 
@@ -1251,53 +1891,72 @@ document.addEventListener("DOMContentLoaded", async () => {
    useMouseEvents:true,
 
    startPage:0,
+
    autoSize:true
+
   });
 
   pageFlip.loadFromHTML(pages);
 
   pageFlip.on("flip",event => {
+
    updateStatus(event.data);
+
   });
 
   updateStatus(0);
 
-  console.log("Nhật ký hành trình đã khởi động!");
+  console.log(
+   "Nhật ký hành trình đã khởi động!"
+  );
+
  }
 
- // CẬP NHẬT SỐ TRANG
- function updateStatus(index) {
+ /* CHỜ THƯ VIỆN PAGEFLIP */
 
-  if(!status) return;
+ if(window.St && window.St.PageFlip) {
+
+  initializeBook();
+
+ } else {
+
+  console.error("PageFlip chưa được tải.");
 
   status.textContent =
-   `Trang ${index + 1} / ${pages.length}`;
+   "Không tải được hiệu ứng lật trang";
 
-  if(prevButton) {
-   prevButton.disabled = index <= 0;
-  }
-
-  if(nextButton) {
-   nextButton.disabled = index >= pages.length - 1;
-  }
  }
 
- initializeBook();
+ /* NÚT TRANG TRƯỚC */
 
- // NÚT LẬT TRANG
  if(prevButton) {
+
   prevButton.addEventListener("click",() => {
-   if(pageFlip) pageFlip.flipPrev();
+
+   if(pageFlip) {
+    pageFlip.flipPrev();
+   }
+
   });
+
  }
+
+ /* NÚT TRANG SAU */
 
  if(nextButton) {
+
   nextButton.addEventListener("click",() => {
-   if(pageFlip) pageFlip.flipNext();
+
+   if(pageFlip) {
+    pageFlip.flipNext();
+   }
+
   });
+
  }
 
- // KHÔNG LẬT TRANG KHI NHẬP LIỆU
+ /* KHÔNG LẬT TRANG KHI NHẬP LIỆU */
+
  const interactiveAreas = [
   ".community-form",
   ".memory-gallery",
@@ -1307,96 +1966,66 @@ document.addEventListener("DOMContentLoaded", async () => {
  interactiveAreas.forEach(selector => {
 
   book.addEventListener("pointerdown",event => {
+
    if(event.target.closest(selector)) {
     event.stopImmediatePropagation();
    }
+
   },true);
 
   book.addEventListener("touchstart",event => {
+
    if(event.target.closest(selector)) {
     event.stopImmediatePropagation();
    }
+
   },{
    capture:true,
    passive:true
   });
 
   book.addEventListener("mousedown",event => {
+
    if(event.target.closest(selector)) {
     event.stopImmediatePropagation();
    }
+
   },true);
+
  });
 
- // GIỮ CUỘN RIÊNG CHO NỘI DUNG
+ /* GIỮ CUỘN RIÊNG CHO NỘI DUNG */
+
  document.querySelectorAll(
   ".memory-gallery,.feeling-list,.diary-page"
  ).forEach(element => {
+
   element.style.overscrollBehavior = "contain";
+
  });
 
- // XEM TRƯỚC ẢNH
- const imageInput = document.getElementById("memory-image");
+ /* XỬ LÝ ẢNH KHÔNG TÌM THẤY */
 
- if(imageInput) {
+ document.querySelectorAll(".cover-image img,.diary-photo").forEach(img => {
 
-  const preview = document.createElement("img");
+  img.addEventListener("error",() => {
 
-  preview.alt = "Ảnh xem trước";
-  preview.style.display = "none";
-  preview.style.width = "100%";
-  preview.style.maxHeight = "110px";
-  preview.style.objectFit = "contain";
-  preview.style.marginTop = "6px";
-  preview.style.border = "1px solid #d5c09c";
-  preview.style.borderRadius = "4px";
+   console.warn(
+    "Không tìm thấy ảnh:",
+    img.getAttribute("src")
+   );
 
-  imageInput.insertAdjacentElement("afterend",preview);
+   if(img.classList.contains("diary-photo")) {
 
-  let currentPreviewURL = null;
+    img.classList.add("image-error");
 
-  imageInput.addEventListener("change",() => {
+    img.alt = "Chưa tìm thấy ảnh. Vui lòng kiểm tra thư mục images.";
 
-   const file = imageInput.files[0];
-
-   if(currentPreviewURL) {
-    URL.revokeObjectURL(currentPreviewURL);
-    currentPreviewURL = null;
    }
 
-   if(!file) {
-    preview.removeAttribute("src");
-    preview.style.display = "none";
-    return;
-   }
-
-   if(!file.type.startsWith("image/")) {
-    alert("Vui lòng chọn một tệp hình ảnh.");
-    imageInput.value = "";
-    preview.style.display = "none";
-    return;
-   }
-
-   currentPreviewURL = URL.createObjectURL(file);
-
-   preview.src = currentPreviewURL;
-   preview.style.display = "block";
   });
 
-  const form = imageInput.closest("form");
-
-  if(form) {
-   form.addEventListener("reset",() => {
-
-    preview.style.display = "none";
-
-    if(currentPreviewURL) {
-     URL.revokeObjectURL(currentPreviewURL);
-     currentPreviewURL = null;
-    }
-   });
-  }
- }
+ });
 
 });
 </script>
